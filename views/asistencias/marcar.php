@@ -134,7 +134,11 @@ if ($qrProblem === '' && ($_SERVER['REQUEST_METHOD'] === 'POST' || $directMark))
                         ':suf' => ' | Auto-marcado móvil SALIDA' . ($vSalida['fuera_horario'] ? ' | FUERA DE HORARIO' : ''),
                         ':id' => $asis['id_asistencia'],
                     ]);
-                    notificarCompletado($db, (int)$proceso['id_proceso']);
+                    $tipoAv = null;
+                    $msgAv = notificarCompletado($db, (int)$proceso['id_proceso'], $tipoAv);
+                    if ($msgAv !== null) {
+                        $_SESSION['aviso_salida'] = ['tipo' => $tipoAv, 'msg' => $msgAv];
+                    }
                     header('Location: marcar.php?qr=' . urlencode($qrToken) . '&marcado=salida');
                     exit;
                 } else {
@@ -184,6 +188,8 @@ if ($qrProblem === '' && $_SERVER['REQUEST_METHOD'] === 'GET' && Auth::check()) 
     } catch (Exception $e) {
         // Display-only lookup; marking already succeeded
     }
+    $avisoSalida = $_SESSION['aviso_salida'] ?? null;
+    unset($_SESSION['aviso_salida']);
 }
 
 $qrErrors = [
@@ -239,7 +245,10 @@ $qrErrors = [
       <?php $h = (!empty($detail['hora_entrada']) && !empty($detail['hora_salida'])) ? round((strtotime($detail['hora_salida']) - strtotime($detail['hora_entrada'])) / 3600, 2) : null; ?>
       <p>Entrada: <strong><?= htmlspecialchars($detail['hora_entrada'] ?? '') ?></strong> &bull; Salida: <strong><?= htmlspecialchars($detail['hora_salida'] ?? '') ?></strong><br>
       <?php if ($h !== null): ?>Hoy trabajaste: <strong><?= htmlspecialchars((string)$h) ?> hrs</strong><?php endif; ?></p>
-      <?php if (!empty($detail['fuera_horario'])): ?><p>Fuera de tu horario programado: queda marcado en tu historial.</p><?php endif; ?></div>
+      <?php if (!empty($detail['fuera_horario'])): ?><p>Fuera de tu horario programado: queda marcado en tu historial.</p><?php endif; ?>
+      <?php if (!empty($avisoSalida)): ?>
+      <p style="background: <?= ($avisoSalida['tipo'] ?? '') === 'COMPLETADO' ? '#dcfce7' : '#fef3c7' ?>; border-radius: 8px; padding: 10px; font-weight: 700;"><?= htmlspecialchars($avisoSalida['msg']) ?></p>
+      <?php endif; ?></div>
   <?php elseif ($result === 'done'): ?>
     <div class="info"><h2 style="color:#1e40af;margin:0 0 6px 0;">Jornada completa</h2>
       <p>Hoy ya registraste entrada (<?= htmlspecialchars($detail['hora_entrada'] ?? '') ?>) y salida (<?= htmlspecialchars($detail['hora_salida'] ?? '') ?>).</p></div>

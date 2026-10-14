@@ -257,16 +257,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             ':suf'           => ' | Marcado QR Salida' . ($vSalida['fuera_horario'] ? ' | FUERA DE HORARIO' : ''),
                             ':id_asistencia' => $asistenciaHoy['id_asistencia']
                         ]);
-                        notificarCompletado($db, (int)$proceso['id_proceso']);
-
                         // Calcular horas cumplidas hoy
                         $diffSegundos = strtotime($horaSalida) - strtotime($asistenciaHoy['hora_entrada']);
                         $horasHoy = round($diffSegundos / 3600.0, 2);
 
+                        // Aviso de casi listo / completado (también genera campanita + certificado)
+
+                        $tipoAv = null;
+                        $msgAv = notificarCompletado($db, (int)$proceso['id_proceso'], $tipoAv);
                         $mensaje = "¡SALIDA REGISTRADA! " . $nomMostrar . " a las $horaSalida."
                             . ($vSalida['tope_aplicado'] ? " (Tope de jornada $horaSalida aplicado.)" : '')
                             . ($vSalida['fuera_horario'] ? ' (Fuera de horario: queda marcado.)' : '')
                             . " Total de hoy: $horasHoy hrs.";
+                        if ($msgAv !== null) {
+                            $mensaje .= " $msgAv";
+                        }
                         $tipoMensaje = 'success';
                         $datosMarcado = [
                             'tipo' => 'SALIDA',

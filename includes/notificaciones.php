@@ -28,9 +28,9 @@ function nombreProceso(PDO $db, int $idProceso): array {
 
 /**
  * Evalúa y crea la notificación de completado si corresponde.
- * @return string|null Mensaje creado, o null si no correspondía.
+ * @return string|null Mensaje creado, o null si no correspondía. $tipo sale COMPLETADO|POR_COMPLETAR.
  */
-function notificarCompletado(PDO $db, int $idProceso): ?string {
+function notificarCompletado(PDO $db, int $idProceso, &$tipo = null): ?string {
     $stmtD = $db->prepare("SELECT COUNT(*) FROM notificaciones WHERE id_proceso = :id AND tipo = 'COMPLETADO' AND leida = 0");
     $stmtD->execute([':id' => $idProceso]);
     if ((int)$stmtD->fetchColumn() > 0) {
@@ -79,13 +79,76 @@ function notificarCompletado(PDO $db, int $idProceso): ?string {
     }
 
     if ($msg === null) {
-        return null;
+        return casiListo($db, $idProceso, $tipo);
     }
+    $tipo = 'COMPLETADO';
     $who = $who ?? nombreProceso($db, $idProceso);
     $stmtI = $db->prepare("INSERT INTO notificaciones (id_pasante, id_proceso, titulo, mensaje, tipo)
                            VALUES (:pas, :proc, 'Tiempo completado', :msg, 'COMPLETADO')");
     $stmtI->execute([':pas' => $who['id_pasante'], ':proc' => $idProceso, ':msg' => $msg]);
     emitirCertificado($db, $idProceso);
+    return $msg;
+}
+
+/** Aviso de casi listo (>=95% sin completar): una vez por proceso, nunca si ya se completó. */
+function casiListo(PDO $db, int $idProceso, &$tipo = null): ?string {
+    $stmtEx = $db->prepare("SELECT COUNT(*) FROM notificaciones WHERE id_proceso = :id AND tipo = 'COMPLETADO'");
+    $stmtEx->execute([':id' => $idProceso]);
+    if ((int)$stmtEx->fetchColumn() > 0) {
+        return null;
+    }
+    $stmtDup = $db->prepare("SELECT COUNT(*) FROM notificaciones WHERE id_proceso = :id AND tipo = 'POR_COMPLETAR' AND leida = 0");
+    $stmtDup->execute([':id' => $idProceso]);
+    if ((int)$stmtDup->fetchColumn() > 0) {
+        return null;
+    }
+
+    $msg = null;
+    $who = null;
+    $stmtV = $db->prepare('SELECT horas_acumuladas, horas_requeridas, porcentaje_completado FROM vista_horas_proceso WHERE id_proceso = :id LIMIT 1');
+    $stmtV->execute([':id' => $idProceso]);
+    if ($v = $stmtV->fetch()) {
+        $pct = (float)$v['porcentaje_completado'];
+        if ($v['horas_requeridas'] !== null && $pct >= 95 && $pct < 100) {
+            $who = nombreProceso($db, $idProceso);
+            $faltan = round((float)$v['horas_requeridas'] - (float)$v['horas_acumuladas'], 2);
+            $msg = "¡Casi listo! " . $who['nombre'] . " lleva $pct% ($faltan hrs para la meta). Está por terminar.";
+        }
+    }
+    if ($msg === null) {
+        $stmtP = $db->prepare("SELECT pr.id_proceso, pr.fecha_inicio, pr.fecha_fin
+                               FROM procesos pr
+                               INNER JOIN modalidades m ON pr.id_modalidad = m.id_modalidad
+                               WHERE pr.id_proceso = :id AND pr.estado = 'EN_CURSO' AND m.nombre = 'Proyecto de Grado' LIMIT 1");
+        $stmtP->execute([':id' => $idProceso]);
+        if ($pg = $stmtP->fetch()) {
+            $metaMeses = 6;
+            if (!empty($pg['fecha_inicio']) && !empty($pg['fecha_fin'])) {
+                $dd1 = new DateTime($pg['fecha_inicio']);
+                $dd2 = new DateTime($pg['fecha_fin']);
+                if ($dd2 > $dd1) {
+                    $ddiff = $dd1->diff($dd2);
+                    $metaMeses = max(1, $ddiff->y * 12 + $ddiff->m);
+                }
+            }
+            $metaDias = $metaMeses * 26;
+            $stmtDias = $db->prepare('SELECT COUNT(DISTINCT CASE WHEN DAYOFWEEK(fecha) <> 1 AND hora_entrada IS NOT NULL THEN fecha END) FROM asistencias WHERE id_proceso = :id');
+            $stmtDias->execute([':id' => $idProceso]);
+            $dias = (int)$stmtDias->fetchColumn();
+            if ($metaDias > 0 && $dias < $metaDias && ($dias / $metaDias) >= 0.95) {
+                $who = nombreProceso($db, $idProceso);
+                $msg = "¡Casi listo! " . $who['nombre'] . " asistió $dias de $metaDias días (Proyecto de Grado). Está por terminar.";
+            }
+        }
+    }
+    if ($msg === null) {
+        return null;
+    }
+    $who = $who ?? nombreProceso($db, $idProceso);
+    $tipo = 'POR_COMPLETAR';
+    $stmtI = $db->prepare("INSERT INTO notificaciones (id_pasante, id_proceso, titulo, mensaje, tipo)
+                           VALUES (:pas, :proc, 'Por completar', :msg, 'POR_COMPLETAR')");
+    $stmtI->execute([':pas' => $who['id_pasante'], ':proc' => $idProceso, ':msg' => $msg]);
     return $msg;
 }
 
