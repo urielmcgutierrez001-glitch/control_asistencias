@@ -73,6 +73,12 @@ $isStaff = Auth::isStaff();
             </a>
         </li>
         <li>
+            <a href="<?= APP_ROOT ?>views/reportes/estadisticas.php" class="<?= ($activeMenu === 'estadisticas') ? 'active' : '' ?>">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Estadísticas</span>
+            </a>
+        </li>
+        <li>
             <a href="<?= APP_ROOT ?>views/tutores/index.php" class="<?= ($activeMenu === 'tutores') ? 'active' : '' ?>">
                 <i class="fa-solid fa-user-tie"></i>
                 <span>Tutores</span>
