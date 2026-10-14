@@ -285,7 +285,7 @@ CREATE TABLE IF NOT EXISTS sanciones (
 CREATE TABLE IF NOT EXISTS certificaciones (
     id_certificacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     id_proceso INT UNSIGNED NOT NULL,
-    emitido_por INT UNSIGNED NOT NULL,
+    emitido_por INT UNSIGNED NULL,
     fecha_emision DATE NOT NULL,
     horas_cumplidas DECIMAL(8,2) NOT NULL,
     tipo_certificado VARCHAR(100) NOT NULL,
@@ -302,7 +302,7 @@ CREATE TABLE IF NOT EXISTS certificaciones (
         FOREIGN KEY (emitido_por)
         REFERENCES usuarios(id_usuario)
         ON UPDATE CASCADE
-        ON DELETE RESTRICT
+        ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 -- 16. TABLA: NOTIFICACIONES

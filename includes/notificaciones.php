@@ -9,6 +9,7 @@
  * visible para el interesado y para el staff en la campanita.
  */
 require_once __DIR__ . '/proceso_propio.php';
+require_once __DIR__ . '/certificados.php';
 
 function nombreProceso(PDO $db, int $idProceso): array {
     $stmt = $db->prepare("SELECT p.id_pasante, p.nombres, p.apellidos, p.ci, s.postulante AS sol_postulante, s.ci AS sol_ci
@@ -84,6 +85,7 @@ function notificarCompletado(PDO $db, int $idProceso): ?string {
     $stmtI = $db->prepare("INSERT INTO notificaciones (id_pasante, id_proceso, titulo, mensaje, tipo)
                            VALUES (:pas, :proc, 'Tiempo completado', :msg, 'COMPLETADO')");
     $stmtI->execute([':pas' => $who['id_pasante'], ':proc' => $idProceso, ':msg' => $msg]);
+    emitirCertificado($db, $idProceso);
     return $msg;
 }
 

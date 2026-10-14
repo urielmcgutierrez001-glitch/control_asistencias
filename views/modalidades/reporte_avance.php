@@ -151,6 +151,11 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                     </div>
                 </div>
                 <div style="display: flex; gap: 10px;">
+                    <?php if ($esPropio): ?>
+                    <a href="../certificaciones/certificado.php" class="btn btn-outline">
+                        <i class="fa-solid fa-award"></i> Mi Certificado
+                    </a>
+                    <?php endif; ?>
                     <button onclick="window.print()" class="btn btn-primary">
                         <i class="fa-solid fa-print"></i> Imprimir Informe
                     </button>
@@ -192,9 +197,15 @@ require_once __DIR__ . '/../../includes/sidebar.php';
             <div class="card" style="border-left: 6px solid <?= $cumplido ? '#10b981' : 'var(--primary-blue)' ?>; margin-bottom: 24px;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
                     <div>
-                        <span class="badge <?= $cumplido ? 'badge-success' : 'badge-info' ?>" style="font-size: 0.8rem; margin-bottom: 6px;">
-                            <?= $cumplido ? 'HABILITADO PARA CERTIFICACIÓN' : 'EN DESARROLLO' ?>
+                        <?php if ($cumplido): ?>
+                        <a href="../certificaciones/certificado.php?id_proceso=<?= $rep['id_proceso'] ?>" class="badge badge-success" style="font-size: 0.8rem; margin-bottom: 6px;">
+                            HABILITADO PARA CERTIFICACIÓN · Ver certificado
+                        </a>
+                        <?php else: ?>
+                        <span class="badge badge-info" style="font-size: 0.8rem; margin-bottom: 6px;">
+                            EN DESARROLLO
                         </span>
+                        <?php endif; ?>
                         <h2 style="font-size: 1.3rem; font-weight: 800; color: var(--primary-blue);">
                             <?= htmlspecialchars($rep['nombres'] . ' ' . $rep['apellidos']) ?>
                         </h2>
@@ -273,7 +284,7 @@ require_once __DIR__ . '/../../includes/sidebar.php';
                         <?php else: ?>
                             <?php foreach ($pgRows as $g): ?>
                                 <tr>
-                                    <td><strong><?= htmlspecialchars($g['nombres'] . ' ' . $g['apellidos']) ?></strong></td>
+                                    <td><strong><?= htmlspecialchars($g['nombres'] . ' ' . $g['apellidos']) ?></strong><br><a href="../certificaciones/certificado.php?id_proceso=<?= $g['id_proceso'] ?>" class="btn btn-outline btn-sm">Certificado</a></td>
                                     <td><?= htmlspecialchars($g['ci']) ?></td>
                                     <td><?= (int)$g['dias_asistidos'] ?></td>
                                     <td><?= $g['meta_dias'] ?></td>
