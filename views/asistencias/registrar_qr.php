@@ -224,6 +224,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $mensaje = "¡ENTRADA REGISTRADA! " . $nomMostrar . " a las $horaEntrada."
                             . ($vEntrada['ajustada'] ? " (Llegada anticipada registrada a las $horaEntrada.)" : '')
                             . ($fhE ? ' (Fuera de horario: queda marcado.)' : '');
+                        $stmtSancAct = $db->prepare("SELECT COUNT(*) FROM sanciones WHERE id_proceso = :id AND estado = 'ACTIVA'");
+                        $stmtSancAct->execute([':id' => $proceso['id_proceso']]);
+                        $nSancAct = (int)$stmtSancAct->fetchColumn();
+                        if ($nSancAct > 0) {
+                            $mensaje .= " ATENCIÓN: tiene $nSancAct sanción(es) activa(s). Regularícelas en recepción.";
+                        }
                         if (!$fhE) {
                             $sancAuto = registrarSancionAtrasoAuto($db, $proceso['id_proceso'], $horaEntrada, $hoy, substr($vEntrada['turno']['hora_inicio'] ?? '09:00:00', 0, 8));
                             if ($sancAuto) {

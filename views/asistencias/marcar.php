@@ -16,6 +16,7 @@ $qrToken = trim($_GET['qr'] ?? '');
 $result = null; // 'entrada' | 'salida' | 'done' | 'error'
 $message = '';
 $detail = null;
+$sancActivas = 0;
 
 // 1. Validate the daily QR (must be today's ACTIVE code within working hours)
 $qrRow = null;
@@ -174,6 +175,12 @@ if ($qrProblem === '' && $_SERVER['REQUEST_METHOD'] === 'GET' && Auth::check()) 
             $stmtS->execute([':ci' => trim($user['ci'] ?? ''), ':idu' => (int)($user['id'] ?? 0)]);
             $detail = $stmtS->fetch() ?: null;
         }
+        $sancActivas = 0;
+        if ($detail) {
+            $stmtSanc = $db->prepare("SELECT COUNT(*) FROM sanciones WHERE id_proceso = :id AND estado = 'ACTIVA'");
+            $stmtSanc->execute([':id' => $detail['id_proceso']]);
+            $sancActivas = (int)$stmtSanc->fetchColumn();
+        }
     } catch (Exception $e) {
         // Display-only lookup; marking already succeeded
     }
@@ -236,7 +243,14 @@ $qrErrors = [
   <?php elseif ($result === 'done'): ?>
     <div class="info"><h2 style="color:#1e40af;margin:0 0 6px 0;">Jornada completa</h2>
       <p>Hoy ya registraste entrada (<?= htmlspecialchars($detail['hora_entrada'] ?? '') ?>) y salida (<?= htmlspecialchars($detail['hora_salida'] ?? '') ?>).</p></div>
-  <?php else: ?>
+  <?php endif; ?>
+  <?php if (!empty($detail) && !empty($sancActivas) && in_array($result, ['entrada', 'salida', 'done'], true)): ?>
+    <div style="background: #fef3c7; border-left: 4px solid #d97706; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+      <h2 style="color: #92400e; margin: 0 0 6px 0; font-size: 1.05rem;">Tenés <?= $sancActivas ?> sanción(es) activa(s)</h2>
+      <p>Regularizalas en recepción para evitar descuentos.</p>
+    </div>
+  <?php endif; ?>
+  <?php if ($result !== 'entrada' && $result !== 'salida' && $result !== 'done' && $result !== 'error' && $qrProblem === ''): ?>
     <p>Hola <strong><?= htmlspecialchars(Auth::user()['nombre'] ?? '') ?></strong>, estás por marcar tu asistencia de hoy.</p>
     <form method="POST" action="marcar.php?qr=<?= htmlspecialchars(urlencode($qrToken)) ?>">
       <button type="submit" class="big-btn">Marcar mi asistencia</button>
