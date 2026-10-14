@@ -16,11 +16,24 @@ try {
     $totalProcesos = $db->query("SELECT COUNT(*) FROM procesos WHERE estado = 'EN_CURSO'")->fetchColumn();
     $totalAsistenciasHoy = $db->query("SELECT COUNT(*) FROM asistencias WHERE fecha = CURDATE()")->fetchColumn();
     $totalSanciones = $db->query("SELECT COUNT(*) FROM sanciones WHERE estado = 'ACTIVA'")->fetchColumn();
+    $tardeHoy = $db->query("SELECT COUNT(*) FROM asistencias a
+                            INNER JOIN procesos pr ON a.id_proceso = pr.id_proceso
+                            LEFT JOIN proceso_dias pd ON pd.id_proceso = pr.id_proceso AND pd.dia_semana = WEEKDAY(a.fecha) + 1
+                            LEFT JOIN turnos t ON t.id_turno = COALESCE(pd.id_turno, pr.id_turno)
+                            WHERE a.fecha = CURDATE() AND a.hora_entrada IS NOT NULL
+                              AND a.hora_entrada > COALESCE(t.hora_inicio, '09:00:00')")->fetchColumn();
+    $fueraHorarioHoy = $db->query("SELECT COUNT(*) FROM asistencias WHERE fecha = CURDATE() AND fuera_horario = 1")->fetchColumn();
+    $porCompletar = $db->query("SELECT COUNT(*) FROM vista_horas_proceso WHERE porcentaje_completado >= 90 AND porcentaje_completado < 100")->fetchColumn();
+    $metasCumplidas = $db->query("SELECT COUNT(*) FROM vista_horas_proceso WHERE porcentaje_completado >= 100")->fetchColumn();
 } catch (Exception $e) {
     $totalPasantes = 0;
     $totalProcesos = 0;
     $totalAsistenciasHoy = 0;
     $totalSanciones = 0;
+    $tardeHoy = 0;
+    $fueraHorarioHoy = 0;
+    $porCompletar = 0;
+    $metasCumplidas = 0;
 }
 
 // Personal panel for interns: only their own process, hours and today's mark
@@ -202,6 +215,46 @@ require_once __DIR__ . '/includes/sidebar.php';
                 <div class="stat-data">
                     <h4><?= (int)$totalSanciones ?></h4>
                     <span>Sanciones Activas</span>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background:#ffedd5; color:#ea580c;">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="stat-data">
+                    <h4><?= (int)$tardeHoy ?></h4>
+                    <span>Llegadas Tarde Hoy</span>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background:#fef9c3; color:#a16207;">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </div>
+                <div class="stat-data">
+                    <h4><?= (int)$fueraHorarioHoy ?></h4>
+                    <span>Fuera de Horario Hoy</span>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background:#e0e7ff; color:#4f46e5;">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div class="stat-data">
+                    <h4><?= (int)$porCompletar ?></h4>
+                    <span>Por Completar (90%+)</span>
+                </div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon" style="background:#dcfce7; color:#15803d;">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="stat-data">
+                    <h4><?= (int)$metasCumplidas ?></h4>
+                    <span>Metas Cumplidas</span>
                 </div>
             </div>
         </div>
