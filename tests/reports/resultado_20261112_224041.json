@@ -1,0 +1,205 @@
+{
+    "generado": "2026-11-12T22:40:41+01:00",
+    "base": "sistema_pasantes_ccdb",
+    "resumen": {
+        "PASS": 24,
+        "FAIL": 0,
+        "SKIP": 0,
+        "total": 24
+    },
+    "segundos": 1.09,
+    "resultados": [
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Se creo la base de pruebas descartable",
+            "status": "PASS",
+            "detail": "ccdb_harness_test",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "database_setup.sql se ejecuta sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Sentencias aplicadas del setup",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Se omitieron CREATE DATABASE y USE (la base de pruebas ya existe)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Tablas creadas por el setup",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Estan todas las tablas del nucleo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "La vista de horas se creo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "asistencias.fuera_horario existe tras el setup",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "El repo tiene migraciones para verificar",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_02.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_02.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_03.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_03.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_04.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_04.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "proceso_dias existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "notificaciones existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "certificaciones existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "certificaciones.emitido_por admite NULL (certificado del sistema)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "notificaciones.id_proceso existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "La vista de horas es consultable tras migrar",
+            "status": "PASS",
+            "detail": "filas: 0",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "La base de pruebas fue destruida",
+            "status": "PASS",
+            "detail": "ccdb_harness_test",
+            "ms": 0
+        }
+    ]
+}

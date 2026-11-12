@@ -1,0 +1,1125 @@
+{
+    "generado": "2026-11-12T22:44:58+01:00",
+    "base": "sistema_pasantes_ccdb",
+    "resumen": {
+        "PASS": 129,
+        "FAIL": 9,
+        "SKIP": 1,
+        "total": 139
+    },
+    "segundos": 1.14,
+    "resultados": [
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "El esquema declara claves foraneas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en asistencias.id_proceso -> procesos.id_proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en asistencias.id_qr -> codigos_qr.id_qr",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.004
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en auditoria.id_usuario -> usuarios.id_usuario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en carreras.id_universidad -> instituciones.id_institucion",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en certificaciones.emitido_por -> usuarios.id_usuario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en certificaciones.id_proceso -> procesos.id_proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en documentos.id_pasante -> pasantes.id_pasante",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en instituciones.id_tipo_institucion -> tipos_institucion.id_tipo_institucion",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en notificaciones.id_pasante -> pasantes.id_pasante",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en notificaciones.id_proceso -> procesos.id_proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en pasantes.id_carrera -> carreras.id_carrera",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en pasantes.id_universidad -> instituciones.id_institucion",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en pasantes.id_usuario -> usuarios.id_usuario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en procesos.id_institucion -> instituciones.id_institucion",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en procesos.id_modalidad -> modalidades.id_modalidad",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en procesos.id_pasante -> pasantes.id_pasante",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en procesos.id_turno -> turnos.id_turno",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en procesos.id_tutor -> tutores.id_tutor",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en proceso_dias.id_proceso -> procesos.id_proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en proceso_dias.id_turno -> turnos.id_turno",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en sanciones.id_proceso -> procesos.id_proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en sanciones.id_tipo_sancion -> tipos_sancion.id_tipo_sancion",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en sanciones.registrado_por -> usuarios.id_usuario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en solicitudes_modalidad.id_proceso -> procesos.id_proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en solicitudes_modalidad.id_usuario -> usuarios.id_usuario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Integridad referencial",
+            "name": "Sin huerfanas en usuarios.id_rol -> roles.id_rol",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Restricciones declaradas",
+            "name": "Todo proceso tiene institucion valida",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Restricciones declaradas",
+            "name": "Todo pasante tiene carrera que pertenece a su universidad",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Restricciones declaradas",
+            "name": "Todo turno termina despues de empezar",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Restricciones declaradas",
+            "name": "Los dias de proceso_dias van de 1 a 6 (lunes a sabado)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Unicidad y duplicados",
+            "name": "No hay dos asistencias para el mismo proceso y fecha",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Unicidad y duplicados",
+            "name": "No hay dos dias iguales en el horario de un proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Unicidad y duplicados",
+            "name": "No hay dos solicitudes para el mismo proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Unicidad y duplicados",
+            "name": "Los numeros de certificado son unicos",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Objetos del sistema",
+            "name": "Existe la vista de horas por proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.007
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Objetos del sistema",
+            "name": "Las tablas del nucleo existen",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.003
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Objetos del sistema",
+            "name": "La columna fuera_horario existe en asistencias",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.011
+        },
+        {
+            "suite": "01_esquema",
+            "group": "Objetos del sistema",
+            "name": "La columna id_proceso existe en notificaciones",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.005
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Horas acumuladas",
+            "name": "La vista cubre exactamente los procesos con meta de horas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Horas acumuladas",
+            "name": "Las horas brutas de la vista coinciden con la suma de las asistencias",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Horas acumuladas",
+            "name": "Las horas descontadas de la vista coinciden con las sanciones activas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Horas acumuladas",
+            "name": "Las horas acumuladas de la vista coinciden con brutas menos descuentos",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Porcentaje y faltantes",
+            "name": "El porcentaje completado coincide con acumuladas sobre requeridas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Porcentaje y faltantes",
+            "name": "El porcentaje completado está entre 0 y 100 en toda la vista",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Porcentaje y faltantes",
+            "name": "Las horas faltantes de la vista coinciden con lo que falta para la meta",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Porcentaje y faltantes",
+            "name": "Las horas faltantes nunca son negativas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Porcentaje y faltantes",
+            "name": "Las horas acumuladas nunca son negativas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Días de Proyecto de Grado",
+            "name": "Los procesos de Proyecto de Grado no tienen meta de horas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Días de Proyecto de Grado",
+            "name": "Los procesos de Pasantía y Trabajo Dirigido tienen meta de horas mayor a cero",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Días de Proyecto de Grado",
+            "name": "Los días asistidos de un PG no superan su meta de días",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Días de Proyecto de Grado",
+            "name": "Todo proceso de PG con días asistidos tiene meta de días definida",
+            "status": "FAIL",
+            "detail": "1 procesos de PG sin solicitud (sin meses proyectados, sin meta de días); ejemplo: id_proceso=3 dias_asistidos=5",
+            "ms": 0.001
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Días de Proyecto de Grado",
+            "name": "Los meses proyectados de la solicitud coinciden con los meses del proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Días de Proyecto de Grado",
+            "name": "Los días asistidos que informa la app coinciden con el recálculo",
+            "status": "SKIP",
+            "detail": "no hay notificaciones COMPLETADO de Proyecto de Grado para contrastar",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Consistencia de asistencias",
+            "name": "Ninguna asistencia sale antes de entrar",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Consistencia de asistencias",
+            "name": "Ninguna asistencia tiene salida sin entrada",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Consistencia de asistencias",
+            "name": "Las horas por proceso de la tabla de asistencias coinciden con las de la vista",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Consistencia de asistencias",
+            "name": "Las horas calculadas de cada asistencia coinciden con horas_totales",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "02_reglas_negocio",
+            "group": "Consistencia de asistencias",
+            "name": "Las asistencias del proceso caen dentro de su periodo",
+            "status": "FAIL",
+            "detail": "10 asistencias fuera del periodo del proceso; ejemplo: id_asistencia=1 proceso=1 fecha=2026-10-01 inicio=2026-10-07 fin='2027-04-07'",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Se creo la base de pruebas descartable",
+            "status": "PASS",
+            "detail": "ccdb_harness_test",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "database_setup.sql se ejecuta sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Sentencias aplicadas del setup",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Se omitieron CREATE DATABASE y USE (la base de pruebas ya existe)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Tablas creadas por el setup",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "Estan todas las tablas del nucleo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "La vista de horas se creo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Instalacion limpia",
+            "name": "asistencias.fuera_horario existe tras el setup",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "El repo tiene migraciones para verificar",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_02.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_02.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_03.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_03.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_04.sql se aplica sin errores",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Migraciones e idempotencia",
+            "name": "migracion_horarios_dia_04.sql es idempotente (se puede correr dos veces)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "proceso_dias existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "notificaciones existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "certificaciones existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "certificaciones.emitido_por admite NULL (certificado del sistema)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "notificaciones.id_proceso existe al final",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "La vista de horas es consultable tras migrar",
+            "status": "PASS",
+            "detail": "filas: 0",
+            "ms": 0
+        },
+        {
+            "suite": "03_migraciones",
+            "group": "Esquema final esperado",
+            "name": "La base de pruebas fue destruida",
+            "status": "PASS",
+            "detail": "ccdb_harness_test",
+            "ms": 0
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Procesos",
+            "name": "Todo proceso EN_CURSO tiene horario semanal (proceso_dias o turno)",
+            "status": "FAIL",
+            "detail": "2 procesos EN_CURSO sin horario ni turno: 1, 2",
+            "ms": 0.002
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Procesos",
+            "name": "Todo proceso tiene fecha de fin igual o posterior a la de inicio",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Procesos",
+            "name": "Los procesos EN_CURSO no tienen fecha de fin vencida",
+            "status": "FAIL",
+            "detail": "1 procesos EN_CURSO con el periodo terminado; ejemplo: id_proceso=3 fecha_fin=2026-11-06 hoy=2026-11-12",
+            "ms": 0
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Procesos",
+            "name": "Todo pasante con usuario tiene el usuario activo o el pasante inactivo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Solicitudes y modalidades",
+            "name": "Todo proceso de Proyecto de Grado tiene solicitud o pasante vinculado",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.002
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Solicitudes y modalidades",
+            "name": "Toda solicitud de modalidad declara meses proyectados mayores a cero",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Solicitudes y modalidades",
+            "name": "Toda solicitud informa universidad y carrera",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Solicitudes y modalidades",
+            "name": "Ninguna solicitud de modalidad repite el CI de un pasante existente",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Solicitudes y modalidades",
+            "name": "La solicitud que coincide con un pasante describe a la misma persona",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Notificaciones",
+            "name": "Ninguna notificación está huérfana (sin proceso y sin pasante)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Notificaciones",
+            "name": "No hay notificaciones COMPLETADO para procesos que no cumplen su meta",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.004
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Notificaciones",
+            "name": "Las notificaciones POR_COMPLETAR van a procesos entre 95% y 100%",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Certificaciones",
+            "name": "No hay certificaciones para procesos que no cumplen su meta",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Certificaciones",
+            "name": "No hay certificaciones duplicadas por proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Certificaciones",
+            "name": "Las horas certificadas coinciden con las horas acumuladas del proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.001
+        },
+        {
+            "suite": "04_dominio",
+            "group": "Certificaciones",
+            "name": "La observación del certificado declara las horas y la meta correctas",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "Un atraso de hasta 5 minutos en la primera vez pide rollos",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "Un atraso de 9 minutos entra a sorteo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "Un atraso de 10 minutos entra a sorteo",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "Un atraso de más de 10 minutos es caso de exceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "La entrega de una sanción cae el lunes siguiente, nunca antes",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "La entrega de una sanción impuesta un lunes va al lunes siguiente",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Reglas de sanción",
+            "name": "La entrega de un caso de exceso cae 15 días después",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "El turno programado del lunes es el configurado para el proceso",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "El domingo no tiene turno programado",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "Un día sin fila en proceso_dias no tiene turno programado",
+            "status": "FAIL",
+            "detail": "el miércoles devolvió {\"nombre\":\"Mañana\",\"hora_inicio\":\"09:00:00\",\"hora_fin\":\"12:00:00\"}",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "La entrada dentro del horario no se marca fuera de horario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "La entrada antes del horario se marca fuera de horario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "La salida posterior al horario se topa al fin del turno",
+            "status": "FAIL",
+            "detail": "{\"ok\":true,\"hora_salida\":\"18:20:00\",\"tope_aplicado\":false,\"fuera_horario\":true,\"turno\":{\"nombre\":\"Mañana\",\"hora_inicio\":\"09:00:00\",\"hora_fin\":\"12:00:00\"},\"error\":\"\"}",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "La salida dentro del margen se topa al fin del turno",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "La entrada antes del turno dentro del margen se ajusta al inicio",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "El domingo toda marcación queda fuera de horario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "05_logica",
+            "group": "Ventanas de marcado",
+            "name": "El fixture de prueba fue revertido (ROLLBACK)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.003
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/asistencias/registrar_qr.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/modalidades/asignar.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/modalidades/editar_solicitud.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/modalidades/index.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/sanciones/index.php exige Auth::requireStaff()",
+            "status": "FAIL",
+            "detail": "la vista se abre con Auth::requireLogin() y no con Auth::requireStaff()",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/reportes/estadisticas.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/pasantes/nuevo.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/pasantes/credencial_qr.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/pasantes/index.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/tutores/index.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/modalidades/turnos.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/tutores/nuevo.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/pasantes/editar.php exige Auth::requireStaff()",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/usuarios/index.php exige un rol restringido (requireRole o requireStaff)",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "Ninguna vista de solo personal se abre con requireLogin sin requireStaff",
+            "status": "FAIL",
+            "detail": "views/sanciones/index.php",
+            "ms": 0.001
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/asistencias/historial.php acota el alcance a los procesos propios",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/modalidades/reporte_avance.php acota el alcance a los procesos propios",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/asistencias/progreso_horas.php acota el alcance a los procesos propios",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Control de acceso",
+            "name": "views/certificaciones/certificado.php acota el alcance a los procesos propios",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Práctica de código segura",
+            "name": "No se usan funciones de ejecución de código arbitrario",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.083
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Práctica de código segura",
+            "name": "Ninguna vista imprime $_GET o $_POST sin escapar",
+            "status": "FAIL",
+            "detail": "views/tutores/nuevo.php:147 -> <?= (!empty($_POST['postulantes']) && in_array($pos['id_proceso'], (array)$_POST['postulantes'])) ? 'checked' : '' ?>>",
+            "ms": 0.069
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Práctica de código segura",
+            "name": "Las inserciones de usuarios guardan la contraseña con password_hash",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0.067
+        },
+        {
+            "suite": "06_autorizacion",
+            "group": "Práctica de código segura",
+            "name": "El inicio de sesión verifica la contraseña con password_verify",
+            "status": "PASS",
+            "detail": "",
+            "ms": 0
+        }
+    ]
+}

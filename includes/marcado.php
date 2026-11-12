@@ -16,6 +16,11 @@ const MARCADO_MARGEN_MIN = 30;
 /**
  * Turno programado del proceso para el día ISO ($dowN: 1=Lun ... 7=Dom).
  * null = día libre (incluido domingo).
+ *
+ * Si el proceso tiene horario semanal (proceso_dias), ese horario manda:
+ * un día sin fila es día libre. El turno único (procesos.id_turno) y la
+ * ventana histórica 09:00-12:00 solo se usan como compatibilidad con los
+ * procesos antiguos que todavia no tienen horario semanal.
  */
 function turnoProgramado(PDO $db, int $idProceso, int $dowN): ?array {
     if ($dowN < 1 || $dowN > 6) {
@@ -29,6 +34,12 @@ function turnoProgramado(PDO $db, int $idProceso, int $dowN): ?array {
         $stmt->execute([':id' => $idProceso, ':dia' => $dowN]);
         if ($row = $stmt->fetch()) {
             return $row;
+        }
+        // El proceso tiene horario semanal: este dia no es de trabajo.
+        $stmtTodos = $db->prepare("SELECT COUNT(*) FROM proceso_dias WHERE id_proceso = :id");
+        $stmtTodos->execute([':id' => $idProceso]);
+        if ((int)$stmtTodos->fetchColumn() > 0) {
+            return null;
         }
     } catch (Exception $e) {
         // Sin tabla proceso_dias (base sin migrar): se sigue con fallbacks
