@@ -33,5 +33,8 @@ probe.html
 # Local Aiven credentials (never commit)
 set-aiven.ps1
 
+# Generated test reports (evidence of a run, not source)
+tests/reports/
+
 # Uploaded pasante documents (runtime data)
 uploads/

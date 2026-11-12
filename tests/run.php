@@ -15,6 +15,9 @@ require_once __DIR__ . '/Harness.php';
 $only = $argv[1] ?? '';
 $useAppDb = true;
 
+// La salida de consola se guarda como evidencia de la corrida.
+ob_start();
+
 try {
     $db = Database::getConnection();
 } catch (Throwable $e) {
@@ -103,5 +106,9 @@ foreach ($h->results as $r) {
 file_put_contents($dir . "/resultado_$stamp.md", $md);
 
 echo PHP_EOL . 'Reportes: tests/reports/resultado_' . $stamp . '.{json,md}' . PHP_EOL;
+
+$consola = ob_get_clean();
+file_put_contents($dir . "/consola_$stamp.txt", $consola);
+echo $consola;
 
 exit($c[Harness::STATUS_FAIL] > 0 ? 1 : 0);
