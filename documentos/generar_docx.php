@@ -126,11 +126,23 @@ function tabla(DOMNode $tablaHtml, string $borde, string $grisFila): string
             }
             $tcpr .= '<w:vAlign w:val="center"/></w:tcPr>';
             $opts = $esCabecera ? ['b' => true, 'color' => 'FFFFFF', 'sz' => 17] : ['sz' => 17];
-            $contenido = '';
-            foreach ($td->childNodes as $p) {
-                if ($p instanceof DOMElement && strtolower($p->tagName) === 'p') {
-                    $contenido .= '<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>' . runs($p, $opts) . '</w:p>';
+            // El contenido puede venir en <p> o directamente como texto y elementos en linea.
+            $tieneParrafos = false;
+            foreach ($td->childNodes as $ch) {
+                if ($ch instanceof DOMElement && strtolower($ch->tagName) === 'p') {
+                    $tieneParrafos = true;
+                    break;
                 }
+            }
+            $contenido = '';
+            if ($tieneParrafos) {
+                foreach ($td->childNodes as $p) {
+                    if ($p instanceof DOMElement && strtolower($p->tagName) === 'p') {
+                        $contenido .= '<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>' . runs($p, $opts) . '</w:p>';
+                    }
+                }
+            } else {
+                $contenido = '<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>' . runs($td, $opts) . '</w:p>';
             }
             if ($contenido === '') {
                 $contenido = '<w:p/>';
@@ -168,16 +180,36 @@ function filaTarjetas(DOMNode $cont, string $borde, string $grisFila): string
         if (!($card instanceof DOMElement) || !str_contains($card->getAttribute('class'), 'card')) {
             continue;
         }
-        $texto = trim(preg_replace('/\s+/', ' ', $card->textContent));
+        // La tarjeta tiene tres bloques: numero grande, etiqueta y descripcion.
+        $contenido = '';
+        foreach ($card->childNodes as $bloque) {
+            if (!($bloque instanceof DOMElement)) {
+                continue;
+            }
+            $clase = $bloque->getAttribute('class');
+            if (str_contains($clase, 'n')) {
+                $contenido .= '<w:p><w:pPr><w:spacing w:before="20" w:after="0"/><w:jc w:val="left"/></w:pPr>'
+                    . '<w:r><w:rPr><w:b/><w:color w:val="' . $AZUL . '"/><w:sz w:val="28"/></w:rPr>'
+                    . '<w:t xml:space="preserve">' . esc(trim($bloque->textContent)) . '</w:t></w:r></w:p>';
+            } elseif (str_contains($clase, 'l')) {
+                $contenido .= '<w:p><w:pPr><w:spacing w:before="0" w:after="20"/><w:jc w:val="left"/></w:pPr>'
+                    . '<w:r><w:rPr><w:color w:val="64748b"/><w:sz w:val="14"/></w:rPr>'
+                    . '<w:t xml:space="preserve">' . esc(trim($bloque->textContent)) . '</w:t></w:r></w:p>';
+            } else {
+                $contenido .= '<w:p><w:pPr><w:spacing w:before="0" w:after="20"/><w:jc w:val="left"/></w:pPr>'
+                    . runs($bloque, ['sz' => 15]) . '</w:p>';
+            }
+        }
+        if ($contenido === '') {
+            $contenido = '<w:p/>';
+        }
         $celdas .= '<w:tc><w:tcPr><w:tcW w:w="1250" w:type="pct"/>'
             . '<w:tcBorders><w:top w:val="single" w:sz="18" w:color="' . $AZUL . '"/>'
             . '<w:left w:val="single" w:sz="4" w:color="' . $borde . '"/>'
             . '<w:bottom w:val="single" w:sz="4" w:color="' . $borde . '"/>'
             . '<w:right w:val="single" w:sz="4" w:color="' . $borde . '"/>'
             . '</w:tcBorders><w:shd w:val="clear" w:color="auto" w:fill="ffffff"/></w:tcPr>'
-            . '<w:p><w:pPr><w:spacing w:before="40" w:after="20"/></w:pPr>'
-            . '<w:r><w:rPr><w:b/><w:color w:val="' . $AZUL . '"/><w:sz w:val="26"/></w:rPr>'
-            . '<w:t xml:space="preserve">' . esc($texto) . '</w:t></w:r></w:p></w:tc>';
+            . $contenido . '</w:tc>';
     }
     if (!$celdas) {
         return '';
@@ -434,7 +466,21 @@ if ($codigo !== 0 || !is_file($zipTmp)) {
     fwrite(STDERR, "No se pudo comprimir: " . implode(' | ', $salida) . PHP_EOL);
     exit(1);
 }
-copy($zipTmp, $destino);
+
+// Si el destino esta abierto (Word, visor de PDF) la escritura falla:
+// se avisa y se deja una copia con otro nombre en vez de perder el trabajo.
+$guardado = @copy($zipTmp, $destino);if (!$guardado) {
+    @unlink($destino);
+    $guardado = @copy($zipTmp, $destino);
+}
+if (!$guardado) {
+    $alterno = dirname($destino) . '/DEMO_Testing_IA_CCDB (nuevo).docx';
+    @copy($zipTmp, $alterno);
+    fwrite(STDERR, "El documento esta abierto en otro programa y no se pudo reemplazar." . PHP_EOL);
+    fwrite(STDERR, "Version nueva en: " . $alterno . PHP_EOL);
+    fwrite(STDERR, "Cerralo (Word) y volve a correr este script." . PHP_EOL);
+    exit(1);
+}
 @unlink($zipTmp);
 foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tmp, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $f) {
     $f->isDir() ? @rmdir($f->getPathname()) : @unlink($f->getPathname());
