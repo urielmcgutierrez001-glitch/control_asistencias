@@ -43,3 +43,12 @@ foreach ($st as $r) {
     $ok = password_verify('Admin123', $r['password']);
     echo '  ' . ($ok ? 'OK   ' : 'FALLA') . " {$r['usuario']}\n";
 }
+
+// Todos los usuarios: ¿su contrasena es Admin123?
+echo "\n== Usuarios de Aiven y contrasena Admin123\n";
+foreach ($db->query('SELECT id_usuario, usuario, nombres, apellidos, id_rol, password
+                     FROM usuarios ORDER BY id_usuario') as $r) {
+    $ok = password_verify('Admin123', $r['password']);
+    echo "  {$r['id_usuario']} | {$r['usuario']} | {$r['nombres']} {$r['apellidos']}"
+       . ' | rol ' . $r['id_rol'] . ' | Admin123: ' . ($ok ? 'SI' : 'no') . "\n";
+}

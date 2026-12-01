@@ -109,6 +109,27 @@ function insertarAsistencias(PDO $db, int $idProceso, array $fechas, string $ent
 }
 
 /**
+ * Borra las asistencias del proceso y las reemplaza por una lista exacta de
+ * dias, para que el porcentaje de horas quede deterministico (100% o 97%).
+ * La primera fecha puede usar una salida corta (dia de media jornada).
+ */
+function reemplazarAsistencias(PDO $db, int $idProceso, array $fechas, string $ent, string $sal, ?string $salPrimera = null): int
+{
+    $db->prepare('DELETE FROM asistencias WHERE id_proceso = :p')->execute([':p' => $idProceso]);
+    $ins = $db->prepare(
+        "INSERT INTO asistencias (id_proceso, fecha, hora_entrada, hora_salida, estado)
+         VALUES (:p, :f, :e, :s, 'PRESENTE')"
+    );
+    $n = 0;
+    foreach (array_values($fechas) as $i => $f) {
+        $salida = ($i === 0 && $salPrimera !== null) ? $salPrimera : $sal;
+        $ins->execute([':p' => $idProceso, ':f' => $f, ':e' => $ent, ':s' => $salida]);
+        $n++;
+    }
+    return $n;
+}
+
+/**
  * Crea pasante + usuario si no existen. Devuelve el id del pasante.
  */
 function altaPasante(PDO $db, array $p): int
@@ -224,6 +245,18 @@ $idProcesoJosue = altaProceso($db, [
     'id_turno'         => 1,              // Manana 09:00-12:00
 ]);
 
+// Las vistas de progreso solo listan procesos EN_CURSO: para que Josue se vea
+// al 100% (26 de 26 dias) se lo muestra EN_CURSO con fin 2026-12-04, la fecha
+// maxima que conserva la meta de 26 (1 mes de periodo). Despues de esa fecha
+// el script ya no lo cambia y la seccion de correcciones lo devuelve a
+// FINALIZADO, para no dejar un EN_CURSO vencido.
+$st = $db->prepare(
+    "UPDATE procesos SET estado = 'EN_CURSO', fecha_fin = '2026-12-04'
+     WHERE id_proceso = :p AND CURDATE() <= '2026-12-04'"
+);
+$st->execute([':p' => $idProcesoJosue]);
+echo "  progreso visible: " . ($st->rowCount() ? 'EN_CURSO, fin 2026-12-04' : 'sin cambio') . "\n";
+
 $metaDias = 26;
 $diasJosue = diasAsistidos($db, $idProcesoJosue);
 if ($diasJosue < $metaDias) {
@@ -258,6 +291,23 @@ if ($st->fetchColumn() === false) {
 
 echo "\n== Pasantes en curso (datos realistas)\n";
 
+// Jornada que coincide con las asistencias 08:00-16:00 de estos dos procesos
+// (el turno Mañana de 09:00-12:00 no las cubriria).
+$turnoJornada = $db->query(
+    "SELECT id_turno FROM turnos WHERE hora_inicio = '08:00:00' AND hora_fin = '16:00:00' LIMIT 1"
+)->fetch();
+if ($turnoJornada === false) {
+    $db->exec("INSERT INTO turnos (nombre, hora_inicio, hora_fin, estado)
+               VALUES ('Jornada completa', '08:00:00', '16:00:00', 1)");
+    $idTurnoJornada = (int)$db->lastInsertId();
+    echo "  turno Jornada completa creado (id {$idTurnoJornada})\n";
+} else {
+    $idTurnoJornada = (int)$turnoJornada['id_turno'];
+    echo "  turno Jornada completa ya existe (id {$idTurnoJornada})\n";
+}
+
+// Camila: 60 dias x 8 h = 480/480 -> 100%.
+// Diego: 48 dias x 8 h + 1 dia de 4 h = 388/400 -> 97% exacto.
 $enCurso = [
     [
         'ci' => '7231045', 'nombres' => 'Camila Rocio', 'apellidos' => 'Flores Aguirre',
@@ -265,45 +315,53 @@ $enCurso = [
         'correo' => 'camila.flores@incos.edu.bo', 'telefono' => '71234567', 'semestre' => 'VIII',
         'fecha_nacimiento' => '2003-07-22', 'direccion' => 'Calle 6 de Mariscal, La Paz',
         'id_modalidad' => null, 'horas' => 480, 'modalidad' => 'Pasantia',
+        'inicio' => '2026-09-22', 'dias' => 60,
     ],
     [
         'ci' => '5987312', 'nombres' => 'Diego Andres', 'apellidos' => 'Vargas Condori',
         'usuario' => 'diego.vargas', 'id_rol' => 4, 'id_universidad' => 3, 'id_carrera' => 6,
         'correo' => 'diego.vargas@upea.edu.bo', 'telefono' => '76543210', 'semestre' => 'X',
         'fecha_nacimiento' => '2002-11-09', 'direccion' => 'Zona Villa Fátima, El Alto',
-        'id_modalidad' => 2, 'horas' => 800, 'modalidad' => 'Trabajo Dirigido',
+        'id_modalidad' => 2, 'horas' => 400, 'modalidad' => 'Trabajo Dirigido',
+        'inicio' => '2026-10-05', 'dias' => 49, 'sal_corta' => '12:00:00',
     ],
 ];
 
+$idsProcesos = [];
 foreach ($enCurso as $p) {
     echo "-- {$p['nombres']} {$p['apellidos']} ({$p['modalidad']})\n";
     $id = altaPasante($db, $p);
     $idProceso = altaProceso($db, $p + [
         'id_pasante'       => $id,
         'id_institucion'   => 4,
-        'fecha_inicio'     => '2026-10-13',
+        'fecha_inicio'     => $p['inicio'],
         'fecha_fin'        => '2027-04-13',
         'horas_requeridas' => $p['horas'],
         'estado'           => 'EN_CURSO',
         'observacion'      => null,
         'id_tutor'         => 1,
-        'id_turno'         => 1,
+        'id_turno'         => $idTurnoJornada,
     ]);
-    $dias = diasAsistidos($db, $idProceso);
-    if ($dias < 10) {
-        $n = insertarAsistencias($db, $idProceso, diasHabiles('2026-10-13', '2026-11-27', 10), '08:55:00', '12:05:00');
-        echo "  +{$n} asistencias\n";
-    } else {
-        echo "  ya tiene {$dias} dias\n";
-    }
+    $idsProcesos[$p['usuario']] = $idProceso;
+
+    // Normaliza tambien un proceso ya existente al plan de progreso.
+    $db->prepare(
+        'UPDATE procesos SET fecha_inicio = :ini, fecha_fin = :fin, horas_requeridas = :horas,
+                             id_turno = :turno, estado = \'EN_CURSO\'
+         WHERE id_proceso = :p'
+    )->execute([
+        ':ini' => $p['inicio'], ':fin' => '2027-04-13', ':horas' => $p['horas'],
+        ':turno' => $idTurnoJornada, ':p' => $idProceso,
+    ]);
+
+    $fechas = diasHabiles($p['inicio'], '2026-12-31', $p['dias']);
+    $n = reemplazarAsistencias($db, $idProceso, $fechas, '08:00:00', '16:00:00', $p['sal_corta'] ?? null);
+    echo "  {$n} asistencias de 08:00-16:00 (meta {$p['horas']} h)\n";
 }
 
-// Los usuarios que gestiona este script usan la clave de demo Admin123.
-// Se fija tambien en corridas donde el usuario ya existia con otra clave.
-$st = $db->prepare(
-    "UPDATE usuarios SET password = :pass
-     WHERE usuario IN ('josue.aticona', 'camila.flores', 'diego.vargas')"
-);
+// Todas las cuentas de Aiven usan la clave de demo Admin123 (tambien en
+// corridas donde un usuario ya existia con otra clave).
+$st = $db->prepare('UPDATE usuarios SET password = :pass');
 $st->execute([':pass' => password_hash('Admin123', PASSWORD_DEFAULT)]);
 echo "  contrasena Admin123 fijada en {$st->rowCount()} usuario(s)\n";
 
@@ -429,6 +487,34 @@ $st = $db->prepare(
 $st->execute([':p' => $idProcesoJosue]);
 $numero = (string)$st->fetchColumn();
 echo "  certificado de Josue: " . ($numero !== '' ? $numero : 'SIN CERTIFICADO') . "\n";
+
+// Los porcentajes que muestran las vistas de Progreso de Horas.
+$st = $db->prepare('SELECT ROUND(porcentaje_completado, 2) FROM vista_horas_proceso WHERE id_proceso = :p');
+foreach (['camila.flores' => 100.0, 'diego.vargas' => 97.0] as $usuario => $esperado) {
+    $st->execute([':p' => $idsProcesos[$usuario]]);
+    $pct = (float)$st->fetchColumn();
+    $ok = abs($pct - $esperado) < 0.01;
+    if (!$ok) {
+        $malos++;
+    }
+    echo '  ' . ($ok ? 'OK   ' : 'FALLA') . " {$usuario}: {$pct}% (esperado {$esperado}%)\n";
+}
+
+// Josue visible en la seccion de Proyecto de Grado de las vistas de progreso.
+// Dentro de la ventana de demo (hasta 2026-12-04) debe estar EN_CURSO con fin
+// vigente; despues de esa fecha, FINALIZADO (consistente con las correcciones).
+$st = $db->prepare('SELECT estado, fecha_fin FROM procesos WHERE id_proceso = :p');
+$st->execute([':p' => $idProcesoJosue]);
+$jo = $st->fetch();
+$enVentana = date('Y-m-d') <= '2026-12-04';
+$visOk = $enVentana
+    ? ($jo && $jo['estado'] === 'EN_CURSO' && $jo['fecha_fin'] >= date('Y-m-d'))
+    : ($jo && $jo['estado'] === 'FINALIZADO');
+if (!$visOk) {
+    $malos++;
+}
+echo '  ' . ($visOk ? 'OK   ' : 'FALLA')
+   . " Josue en vistas de progreso ({$jo['estado']}, fin {$jo['fecha_fin']})\n";
 
 echo "\n" . ($malos === 0 ? "Todo en regla.\n" : "{$malos} chequeo(s) en rojo.\n");
 exit($malos === 0 ? 0 : 1);
