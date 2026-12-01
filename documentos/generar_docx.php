@@ -457,19 +457,59 @@ file_put_contents($tmp . '/word/styles.xml', $stylesXml);
 file_put_contents($tmp . '/word/_rels/document.xml.rels', $docRels);
 file_put_contents($tmp . '/docProps/core.xml', $core);
 
-$destino = __DIR__ . '/../Documentacion/Base_de_Datos_2/DEMO_Testing_IA_CCDB.docx';
+/**
+ * Empaqueta un directorio como ZIP sin compresion (entradas "stored").
+ * Un .docx es un ZIP: Word y pandoc aceptan entradas sin comprimir, y asi
+ * no hace falta ZipArchive ni ejecutar comandos externos.
+ */
+function empaquetarZip(string $dir): string
+{
+    $archivos = [];
+    $it = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)
+    );
+    foreach ($it as $f) {
+        if ($f->isFile()) {
+            $ruta = str_replace('\\', '/', substr($f->getPathname(), strlen($dir) + 1));
+            $archivos[$ruta] = file_get_contents($f->getPathname());
+        }
+    }
+    ksort($archivos);
+
+    $zip = '';
+    $central = '';
+    $offset = 0;
+    $fecha = getdate();
+    $dosTime = ($fecha['hours'] << 11) | ($fecha['minutes'] << 5) | ($fecha['seconds'] >> 1);
+    $dosDate = (($fecha['year'] - 1980) << 9) | ($fecha['mon'] << 5) | $fecha['mday'];
+
+    foreach ($archivos as $nombre => $datos) {
+        $crc = crc32($datos);
+        $len = strlen($datos);
+        $cabecera = pack('VvvvvvVVVvv', 0x04034b50, 20, 0, 0, $dosTime, $dosDate, $crc, $len, $len, strlen($nombre), 0)
+            . $nombre;
+        $zip .= $cabecera . $datos;
+        $central .= pack('VvvvvvvVVVvvvvvVV', 0x02014b50, 20, 20, 0, 0, $dosTime, $dosDate, $crc, $len, $len,
+            strlen($nombre), 0, 0, 0, 0, 0, $offset) . $nombre;
+        $offset += strlen($cabecera) + $len;
+    }
+
+    $fin = pack('VvvvvVVv', 0x06054b50, 0, 0, count($archivos), count($archivos), strlen($central), $offset, 0);
+    return $zip . $central . $fin;
+}
+
+$zipBin = empaquetarZip($tmp);
 $zipTmp = sys_get_temp_dir() . '/demo_docx_' . getmypid() . '.zip';
-$salida = [];
-$codigo = 0;
-exec('powershell -NoProfile -Command "Compress-Archive -Path \'' . $tmp . '\*\' -DestinationPath \'' . $zipTmp . '\' -Force" 2>&1', $salida, $codigo);
-if ($codigo !== 0 || !is_file($zipTmp)) {
-    fwrite(STDERR, "No se pudo comprimir: " . implode(' | ', $salida) . PHP_EOL);
+if (file_put_contents($zipTmp, $zipBin) === false) {
+    fwrite(STDERR, "No se pudo escribir el paquete temporal." . PHP_EOL);
     exit(1);
 }
 
+$destino = __DIR__ . '/../Documentacion/Base_de_Datos_2/DEMO_Testing_IA_CCDB.docx';
 // Si el destino esta abierto (Word, visor de PDF) la escritura falla:
 // se avisa y se deja una copia con otro nombre en vez de perder el trabajo.
-$guardado = @copy($zipTmp, $destino);if (!$guardado) {
+$guardado = @copy($zipTmp, $destino);
+if (!$guardado) {
     @unlink($destino);
     $guardado = @copy($zipTmp, $destino);
 }

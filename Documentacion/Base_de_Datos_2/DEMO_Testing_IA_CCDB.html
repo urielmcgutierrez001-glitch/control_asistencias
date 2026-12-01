@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Testing asistido por IA — DEMO Sistema CCDB</title>
+<style>
+  @page { size: A4; margin: 10mm 11mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: #0f172a;
+    font-size: 7.9pt;
+    line-height: 1.24;
+    margin: 0;
+  }
+  h1 { font-size: 14pt; color: #0d3b66; margin: 0 0 1mm 0; letter-spacing: -0.2pt; }
+  h2 { font-size: 9.8pt; color: #0d3b66; margin: 2.6mm 0 0.9mm 0; padding-bottom: 0.7mm; border-bottom: 1.3pt solid #0d3b66; }
+  h3 { font-size: 8.4pt; color: #0d3b66; margin: 1.9mm 0 0.7mm 0; }
+  p { margin: 0 0 1.2mm 0; text-align: justify; }
+  .sub { color: #64748b; font-size: 7.8pt; margin-bottom: 2.4mm; }
+  .kicker { font-size: 7pt; letter-spacing: 1.6pt; color: #c81d25; font-weight: 700; text-transform: uppercase; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 1mm 0 1.6mm 0; }
+  th { background: #0d3b66; color: #fff; text-align: left; padding: 1mm 1.4mm; font-size: 7.5pt; }
+  td { border: 1px solid #cbd5e1; padding: 0.9mm 1.4mm; font-size: 7.5pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .cards { display: flex; gap: 2mm; margin: 1.2mm 0 1.6mm 0; }
+  .card { flex: 1; border: 1px solid #cbd5e1; border-top: 2.5pt solid #0d3b66; padding: 1.2mm 1.6mm; }
+  .card .n { font-size: 12.5pt; font-weight: 800; color: #0d3b66; }
+  .card .l { font-size: 6.6pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.3pt; }
+  .flow { display: flex; gap: 1.4mm; align-items: stretch; margin: 1.6mm 0 2mm 0; }
+  .step { flex: 1; border: 1px solid #cbd5e1; background: #f8fafc; padding: 1.4mm 1.6mm; font-size: 7.1pt; line-height: 1.25; }
+  .step b { display: block; color: #0d3b66; font-size: 7.4pt; margin-bottom: 0.6mm; }
+  .step .ai { color: #c81d25; font-weight: 700; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 7.2pt; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 1.6mm; overflow: hidden; margin: 1mm 0 1.6mm 0; line-height: 1.18; }
+  .ok { color: #15803d; font-weight: 700; }
+  .bad { color: #dc2626; font-weight: 700; }
+  .note { border-left: 2.5pt solid #0d3b66; background: #eff6ff; padding: 1.1mm 1.6mm; margin: 1.2mm 0; }
+  .find { border-left: 2.5pt solid #dc2626; background: #fef2f2; padding: 1.1mm 1.6mm; margin: 1.2mm 0; }
+  .foot { margin-top: 1.4mm; border-top: 1px solid #cbd5e1; padding-top: 0.8mm; font-size: 6.8pt; color: #64748b; display: flex; justify-content: space-between; }
+  .pill { display: inline-block; background: #0d3b66; color: #fff; padding: 0.4mm 1.4mm; font-size: 6.8pt; margin-right: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- ========================= PÁGINA 1: PROPUESTA ========================= -->
+<section class="page">
+  <div class="kicker">Base de Datos 2 · Propuesta de testing asistido por IA</div>
+  <h1>Testing automatizado para proyectos de BD<br>con apoyo de herramientas de IA</h1>
+  <p class="sub">DEMO sobre el Sistema de Control y Seguimiento de Pasantes del Centro Cultural Don Bosco — PHP + MySQL, 20 tablas, 1 vista de negocio, 4 migraciones.</p>
+
+  <h2>1. El problema</h2>
+  <p>Un proyecto de base de datos se evalúa por lo que <em>funciona</em>, no por lo que <em>está escrito</em>. El estudiante abre la base, mira tablas y se da por satisfecho; el error aparece semanas después, en producción, cuando alguien carga un dato que el esquema no impedía. La verificación manual —abrir el phpMyAdmin, comparar dos consultas, contar filas a ojo— no escala: no se repite, no se documenta y depende de que la persona se acuerde de mirar.</p>
+  <p>La consecuencia típica es la misma en todos los proyectos: <b>el esquema no garantiza las reglas del negocio</b>. Nada impide que un pasante tenga dos filas con el mismo CI en <code>asistencias</code>, que las horas acumuladas no cuadren con la suma de las marcaciones, que una migración falle en la base de un compañero o que una vista de administración muestre datos de otro usuario.</p>
+
+  <h2>2. Qué propone esta solución</h2>
+  <p>Un <b>arnés de testing</b> que cualquier proyecto puede adoptar sin instalar nada, y un flujo de trabajo donde la IA redacta y diagnostica mientras la base de datos dictamina el veredicto.</p>
+
+  <div class="flow">
+    <div class="step"><b>1. Especificación</b>El esquema (<code>Base_de_datos.txt</code>, <code>database_setup.sql</code>) y las vistas SQL.</div>
+    <div class="step"><b>2. <span class="ai">IA redacta</span></b>Genera las aserciones e invariantes a partir de la especificación y del código.</div>
+    <div class="step"><b>3. El arnés ejecuta</b>Consultas reales contra la base. Cada caso devuelve OK o FALLA con evidencia.</div>
+    <div class="step"><b>4. <span class="ai">IA diagnostica</span></b>Lee el reporte, decide si el fallo es del código o del test y propone el arreglo.</div>
+    <div class="step"><b>5. Persona aprueba</b>Revisa el cambio. La base ya dijo la verdad.</div>
+  </div>
+
+  <h3>Por qué la IA y por qué no decide</h3>
+  <p>Escribir las aserciones es la parte tediosa: hay que leer el esquema, detectar qué reglas no están garantizadas y traducirlas a consultas. Eso es exactamente lo que un modelo de lenguaje hace rápido y bien, siempre que la salida sea verificable. Por eso el diseño <b>no acepta el juicio de la IA</b>: la IA escribe los casos y explica los fallos, pero el PASS/FAIL lo produce la base de datos ejecutando las consultas. Si la IA se equivoca al redactar un caso, el resultado es un FALLA visible y una aserción que se corrige — nunca un error silencioso.</p>
+
+  <h2>3. Características del arnés</h2>
+  <div class="cards">
+    <div class="card"><div class="n">0</div><div class="l">Dependencias</div><p style="font-size:8pt;margin:1mm 0 0 0;">PHP plano. No hay composer ni PHPUnit: corre en el XAMPP que el alumno ya tiene.</p></div>
+    <div class="card"><div class="n">1</div><div class="l">Comando</div><p style="font-size:8pt;margin:1mm 0 0 0;"><code>php tests/run.php</code>. Código de salida 1 si hay fallos, para encadenarlo.</p></div>
+    <div class="card"><div class="n">6</div><div class="l">Áreas cubiertas</div><p style="font-size:8pt;margin:1mm 0 0 0;">Esquema, reglas de negocio, migraciones, dominio, lógica pura y autorización.</p></div>
+    <div class="card"><div class="n">2</div><div class="l">Salidas por corrida</div><p style="font-size:8pt;margin:1mm 0 0 0;">Consola legible y <code>.json</code> + <code>.md</code>: el insumo que la IA usa para triar.</p></div>
+  </div>
+
+  <h2>4. Qué se puede testear en un proyecto de BD</h2>
+  <table>
+    <tr><th style="width:26%">Área</th><th>Invariante verificada</th><th style="width:30%">Cómo la encuentra la IA</th></tr>
+    <tr><td><b>Esquema</b></td><td>Ninguna clave forense queda huérfana; no hay duplicados donde hay índice único; los CHECK se respetan.</td><td>Recorre <code>information_schema</code>: los checks se derivan del catálogo, no de listas escritas a mano.</td></tr>
+    <tr><td><b>Reglas de negocio</b></td><td>El total siempre es la suma de las partes (horas = marcaciones − sanciones; % = f(acumulado, requerido), con tope en 100).</td><td>Relee la fórmula desde las tablas base y la compara con la vista: si la vista se equivoca, el test lo detecta.</td></tr>
+    <tr><td><b>Migraciones</b></td><td>El proyecto se instala en una base vacía y las migraciones se pueden correr dos veces sin error.</td><td>Detecta el patrón <code>ADD COLUMN</code> / <code>CREATE INDEX</code> sin guarda de idempotencia.</td></tr>
+    <tr><td><b>Dominio</b></td><td>No hay certificados de procesos que no cumplen la meta, ni notificaciones sin proceso ni pasante.</td><td>Compara estados entre tablas que el esquema relaciona solo por FK.</td></tr>
+    <tr><td><b>Lógica</b></td><td>Las funciones puras (tabla de sanciones, fechas de entrega, ventanas de horario) cumplen su tabla.</td><td>Localiza funciones sin dependencias de base y las ejercita con casos límite.</td></tr>
+    <tr><td><b>Autorización</b></td><td>Las vistas de personal exigen rol; el pasante queda acotado a su proceso; no hay <code>eval</code> ni contraseñas sin <code>password_hash</code>.</td><td>Verificación estructural sobre el código: protege contra regresiones al añadir pantallas.</td></tr>
+  </table>
+
+  <h2>5. Cómo se aplica a cualquier proyecto</h2>
+  <p>El arnés es genérico: se apoya en <code>information_schema</code> y en las fórmulas que el proyecto declare. Para un proyecto nuevo de la asignatura el flujo es: (a) se entrega el esquema y las reglas de negocio en texto; (b) la IA genera el arnés y las suites con los prompts incluidos en <code>tests/AI_PROMPTS.md</code>; (c) el alumno corre el arnés, ve los FALLA sobre <i>sus</i> datos sucios y los corrige; (d) antes de cada entrega se corre <code>php tests/run.php</code> y se adjunta el reporte. El estudiante deja de entregar "funciona en mi máquina" y entrega evidencia.</p>
+
+  <div class="note">
+    <b>Lo que el arnés NO reemplaza.</b> No prueba la interfaz (no abre el navegador), no verifica permisos con un login real sino por análisis del código, y no juzga la calidad del diseño. Es una capa de verificación de datos y estructura: exactamente la capa que en un proyecto de BD se omite y después cuesta caro.
+  </div>
+
+  <div class="foot"><span>Propuesta de testing asistido por IA — DEMO Sistema CCDB</span><span>Página 1 de 2</span></div>
+</section>
+
+<!-- ========================= PÁGINA 2: DEMO ========================= -->
+<section class="page">
+  <div class="kicker">DEMO ejecutable</div>
+  <h1>El arnés sobre el Sistema CCDB</h1>
+  <p class="sub">Corrida real del 12/11/2026 sobre la base <code>sistema_pasantes_ccdb</code> · código en <code>tests/</code> · reporte completo en <code>tests/reports/</code></p>
+
+  <div class="cards">
+    <div class="card"><div class="n">140</div><div class="l">Aserciones ejecutadas</div></div>
+    <div class="card"><div class="n">139</div><div class="l">En verde</div></div>
+    <div class="card"><div class="n">0</div><div class="l">En rojo (hallazgos)</div></div>
+    <div class="card"><div class="n">1.59 s</div><div class="l">Duración total</div></div>
+  </div>
+
+  <h2>1. Qué se construyó</h2>
+  <p>Un arnés de 6 suites, en PHP sin dependencias:</p>  <table>
+    <tr><th style="width:8%">#</th><th style="width:24%">Suite</th><th style="width:14%">Aserciones</th><th>Qué prueba</th></tr>
+    <tr><td>1</td><td><b>Esquema</b><br><small>01_esquema</small></td><td>39</td><td>FK sin huerfanas (recorre information_schema), unicidad, CHECK de turnos y dias</td></tr><tr><td>2</td><td><b>Reglas de negocio</b><br><small>02_reglas_negocio</small></td><td>20</td><td>Recalcula horas, descuentos, % y meta de dias desde las tablas base y lo compara con la vista</td></tr><tr><td>3</td><td><b>Migraciones</b><br><small>03_migraciones</small></td><td>24</td><td>Instala en una base descartable y corre cada migracion DOS veces: deben ser idempotentes</td></tr><tr><td>4</td><td><b>Dominio</b><br><small>04_dominio</small></td><td>16</td><td>Procesos sin horario, notificaciones huerfanas, certificados sin meta cumplida</td></tr><tr><td>5</td><td><b>Logica pura</b><br><small>05_logica</small></td><td>17</td><td>Tabla de sanciones, fechas de entrega y ventanas de marcado (fixture con ROLLBACK)</td></tr><tr><td>6</td><td><b>Autorizacion</b><br><small>06_autorizacion</small></td><td>24</td><td>Vistas de personal exigen rol, el pasante acotado a su proceso, sin eval/exec</td></tr>
+  </table>
+
+  <h2>2. El arnés encontró defectos reales</h2>
+  <p>El valor de un demo está en los hallazgos, no en el verde. La primera corrida en limpio detectó <b>4 migraciones que no eran idempotentes</b>: al instalarlas sobre una base recién creada (que ya traía el esquema canónico) fallaban con <code>Duplicate column</code> y <code>Duplicate key</code>, con un error engañoso de InnoDB (<code>errno 121</code>) que en realidad era el nombre de la restricción de clave foránea ya existente.</p>
+  <div class="find">
+    <b>Defecto 1 — migraciones no idempotentes.</b> <code>_01</code>, <code>_03</code> y <code>_04</code> usaban <code>ALTER TABLE ... ADD COLUMN</code> y <code>CREATE INDEX</code> a secas. MySQL 8 no admite <code>IF NOT EXISTS</code> ahí, así que se reescribieron con guardas que consultan <code>information_schema</code> antes del DDL. Verificado: la suite 03 ahora corre cada migración <b>dos veces</b> y exige cero errores.<br>
+    <b>Defecto 2 — día libre tratado como jornada.</b> <code>turnoProgramado()</code> devolvía el turno heredado para cualquier día de lunes a sábado: con el horario real (lunes mañana, martes tarde), el miércoles se aceptaba como jornada. Ahora, si el proceso tiene horario semanal, un día sin fila es día libre.<br>
+    <span class="bad">También:</span> 4 tests con supuestos incorrectos (se corrigieron, no se aflojaron) y 3 datos sucios en los procesos de demostración.
+  </div>
+
+  <h2>3. Salida de la consola</h2>
+<pre>SUITE  01_esquema
+  OK   El esquema declara claves foraneas
+  OK   Sin huerfanas en asistencias.id_proceso -&gt; procesos.id_proceso
+  OK   Sin huerfanas en asistencias.id_qr -&gt; codigos_qr.id_qr
+  ... (211 lineas omitidas)
+  GRUPO Práctica de código segura
+  OK   El inicio de sesión verifica la contraseña con password_verify
+================================================================
+TOTAL 140 asserts | 139 OK | 0 FALLA | 1 SKIP | 1.59 s
+================================================================
+Reportes: tests/reports/resultado_20261112_225425.{json,md}</pre>
+
+  <h2>4. El ciclo completo con IA</h2>
+  <table>
+    <tr><th style="width:20%">Momento</th><th style="width:38%">Qué hace la persona</th><th>Qué hace la IA</th></tr>
+    <tr><td>Arranque del proyecto</td><td>Entrega el esquema y las reglas del negocio.</td><td>Genera el arnés, las suites y el README con los prompts de <code>tests/AI_PROMPTS.md</code>.</td></tr>
+    <tr><td>Cada cambio</td><td>Escribe el código y corre <code>php tests/run.php</code>.</td><td>Agrega las aserciones del módulo nuevo y redacta el reporte.</td></tr>
+    <tr><td>Cuando algo falla</td><td>Revisa el diff que propone la IA y lo aprueba o lo rechaza.</td><td>Diagnostica el FALLA (código o test) y propone el cambio mínimo.</td></tr>
+    <tr><td>Antes de entregar</td><td>Adjunta el reporte como evidencia.</td><td>Resume qué cambió y qué sigue pendiente.</td></tr>
+  </table>
+
+  <h2>5. Lo que este proyecto ganó con el arnés</h2>
+  <p>El demo no es un ejercicio aislado: este proyecto acumula hallazgos que antes se detectaban por captura de pantalla del usuario — una fila que no aparecía en un reporte, una tabla que no cerraba al imprimir, una marca de agua invisible por doble atenuación: todos son de la familia que un assert detecta en segundos.</p>
+  <div class="note">
+    <b>Cómo reutilizarlo.</b> <code>tests/Harness.php</code> y <code>tests/run.php</code> son genéricos; lo específico de cada proyecto son las suites. Los prompts de <code>tests/AI_PROMPTS.md</code> están escritos para pegar y usar: con el esquema de un proyecto nuevo, la IA genera el arnés y la primera tanda de suites. La entrega del alumno deja de ser el programa que "funciona en mi laptop" y pasa a ser un sistema con evidencia de que sus datos son consistentes.
+  </div>
+
+  <div class="foot"><span>DEMO — Testing asistido por IA · Sistema CCDB · Base de Datos 2</span><span>Página 2 de 2</span></div>
+</section>
+
+</body>
+</html>
